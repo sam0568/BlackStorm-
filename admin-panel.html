@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#05060a">
+<link rel="manifest" href="manifest-cooperativa.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BS Cooperativa">
+<meta name="application-name" content="BS Cooperativa">
+<title>BlackStorm — Panel de la cooperativa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-a:#ececee;--bg-b:#d9d9dd;--main:#f5f5f6;--card:#f8f8f9;--field:#f1f1f2;
+  --ink:#2a2a2d;--ink-2:#46464a;--muted:#8b8b91;--line:#dcdce0;--line-2:#e8e8eb;
+  --dark:#27272a;--dark-2:#3a3a3e;
+  --green:#2f8f63;--green-bg:#e3f1ea;--amber:#9a6a1c;--amber-bg:#f6ecd9;--blue:#40708a;--blue-bg:#e2edf3;--red:#a8423d;--red-bg:#f5e4e2;
+  --r-lg:26px;--r-md:18px;--r-sm:13px;--shadow:0 12px 32px rgba(30,30,40,.07);
+  --font:Manrope,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{margin:0;background:linear-gradient(160deg,var(--bg-a),var(--bg-b));background-attachment:fixed;color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+:focus-visible{outline:2px solid #5d7f70;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- login ---------- */
+.login{min-height:100dvh;position:relative;display:grid;place-items:center;padding:24px;background:#05060a;overflow:hidden}
+.login::before{content:"";position:absolute;left:50%;top:70%;width:230vmax;height:230vmax;margin-left:-115vmax;border-radius:50%;
+  background:linear-gradient(180deg,#14267a 0%,#2f5fbf 2.6%,#8cc2e6 7%,#d9f0f6 15%,#f2fafb 28%,#fff 55%);
+  box-shadow:0 -26px 70px 6px rgba(52,96,214,.5),0 -4px 28px rgba(150,205,235,.5);transform:rotate(-7deg);filter:blur(5px)}
+.login-in{position:relative;z-index:2;width:min(400px,100%);display:grid;gap:26px;justify-items:center}
+.wordmark{display:flex;align-items:center;gap:.28em;color:#fff;font-size:44px;line-height:1}
+.wordmark svg{width:.78em;height:.78em;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linejoin:miter}
+.wordmark b{font-weight:500;letter-spacing:-.04em}
+.login-card{width:100%;background:rgba(248,248,249,.96);border-radius:var(--r-lg);padding:24px;box-shadow:0 24px 60px rgba(5,10,40,.45);display:grid;gap:14px}
+.login-card h1{font-size:19px;letter-spacing:-.01em}
+.login-card .sub{color:var(--muted);font-size:13px;margin-top:-8px}
+.field{display:grid;gap:6px}
+.field label{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--field);border-radius:var(--r-sm);padding:11px 13px;outline:none;transition:border-color .15s,background .15s}
+input:focus,select:focus,textarea:focus{border-color:#8aa497;background:#fff}
+textarea{resize:vertical;min-height:92px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:14px;font-weight:700;font-size:14px;transition:background .15s,opacity .15s}
+.btn-dark{background:var(--dark);color:#fff}.btn-dark:hover{background:#111}
+.btn-soft{background:#e4e4e7;color:var(--ink-2)}.btn-soft:hover{background:#d8d8dc}
+.btn[disabled]{opacity:.55;cursor:default}
+.err{color:var(--red);font-size:12.5px;min-height:18px}
+.link{font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;justify-self:center}
+.link:hover{color:var(--ink-2)}
+
+/* ---------- app ---------- */
+.app{padding:14px;max-width:1320px;margin:0 auto}
+.top{display:flex;align-items:center;gap:14px;background:var(--dark);color:#fff;border-radius:22px;padding:10px 12px 10px 18px;box-shadow:0 10px 24px rgba(20,20,25,.22);flex-wrap:wrap}
+.top .wordmark{font-size:21px;gap:.24em}
+.top .wordmark em{font-style:normal;font-weight:500;color:#9d9da4;font-size:13px;letter-spacing:0;margin-left:10px;padding-left:12px;border-left:1px solid #4a4a50}
+.tabs{display:flex;gap:4px;margin-left:12px}
+.tabs button{height:40px;padding:0 15px;border-radius:13px;color:#cfcfd5;font-weight:600;display:flex;align-items:center;gap:8px;transition:background .15s,color .15s}
+.tabs button:hover{background:var(--dark-2);color:#fff}
+.tabs button[aria-current="page"]{background:#58585d;color:#fff}
+.tabs .n{font-size:11px;background:#d8a93a;color:#2a2200;border-radius:999px;min-width:20px;height:20px;padding:0 6px;display:grid;place-items:center;font-weight:700}
+.top-r{margin-left:auto;display:flex;align-items:center;gap:8px}
+.who{font-size:12px;color:#b9b9c0;text-align:right;line-height:1.25;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who b{display:block;color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.ibtn{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#d9d9de;position:relative}
+.ibtn:hover{background:var(--dark-2);color:#fff}
+.dotc{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;border:2px solid var(--dark);background:#8b8b91}
+.dotc.online{background:#4cc38a}.dotc.loading{background:#e0b04c}.dotc.error{background:#e0675f}
+.demo-bar{margin-top:10px;background:var(--amber-bg);color:var(--amber);border-radius:14px;padding:9px 14px;font-size:12.5px;font-weight:600}
+
+.main{margin-top:12px;background:var(--main);border-radius:var(--r-lg);box-shadow:inset 0 1px 0 #fff,var(--shadow);padding:30px 32px 40px;min-height:70dvh}
+.view{display:none}.view.active{display:block;animation:enter .22s ease}
+@keyframes enter{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.page-head{margin-bottom:20px}
+.page-title{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.page-sub{color:var(--muted);margin-top:8px;max-width:640px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tool{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:12px;background:#e4e4e7;font-weight:600;font-size:13px;color:var(--ink-2)}
+.tool:hover{background:#d8d8dc}
+
+.card{background:var(--card);border:1px solid var(--line-2);border-radius:var(--r-md);padding:18px 20px}
+.card h3{font-size:15px;font-weight:700}
+.card .sub{color:var(--muted);font-size:12.5px;margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.kpi{padding:16px 18px}
+.kpi .k{font-size:12.5px;color:var(--muted);font-weight:600}
+.kpi .n{font-size:44px;line-height:1;letter-spacing:-.04em;margin:12px 0 10px;color:#3a3a3d;font-weight:600}
+.kpi .n.txt{font-size:21px;letter-spacing:-.02em;line-height:1.2;margin:14px 0 10px;overflow-wrap:anywhere}
+.chip{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--green-bg);color:var(--green);line-height:1.35}
+.chip.gray{background:#e4e4e7;color:#707077}
+.dash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.dash-grid .wide{grid-column:1/-1}
+.chart{margin-top:14px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--font);font-size:11px;fill:var(--muted)}
+.chart text.v{fill:var(--ink-2);font-weight:700}
+.hb{display:grid;grid-template-columns:minmax(80px,38%) 1fr 30px;align-items:center;gap:10px;margin-top:11px;font-size:13px}
+.hb-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--ink-2)}
+.hb-t{height:10px;border-radius:6px;background:#e6e6e9;overflow:hidden}
+.hb-f{display:block;height:100%;border-radius:6px}
+.hb-n{text-align:right;font-weight:700;color:var(--ink-2)}
+.empty{padding:30px 10px;text-align:center;color:var(--muted)}
+.muted{color:var(--muted);font-size:12.5px}
+
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.filters .q{grid-column:1/-1;position:relative}
+.filters .q .i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);width:18px;height:18px}
+.filters .q input{padding-left:40px}
+.table{border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--card);overflow:hidden}
+.tr{display:grid;grid-template-columns:128px minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.8fr) 168px;gap:6px 14px;padding:13px 16px;border-top:1px solid var(--line-2);align-items:start;cursor:pointer;transition:background .15s;width:100%;text-align:left}
+.tr:first-child{border-top:0}
+.tr:hover{background:#f0f0f2}
+.tr.head{font-size:11.5px;font-weight:700;color:var(--muted);cursor:default;background:#efeff1}
+.tr.head:hover{background:#efeff1}
+.td{min-width:0;font-size:13px;overflow-wrap:anywhere}
+.td b{font-weight:700;display:block}
+.td.dt{color:var(--muted);font-size:12.5px}
+.dsc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink-2);margin-top:3px}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.badge.amber{background:var(--amber-bg);color:var(--amber)}.badge.blue{background:var(--blue-bg);color:var(--blue)}.badge.green{background:var(--green-bg);color:var(--green)}.badge.gray{background:#e4e4e7;color:#707077}
+.note-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blue);margin-left:6px;vertical-align:middle}
+.count-line{margin-top:10px;font-size:12px;color:var(--muted)}
+.more{display:flex;justify-content:center;margin-top:12px}
+
+.log{display:grid;gap:0;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--card);overflow:hidden}
+.log-row{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;padding:13px 16px;border-top:1px solid var(--line-2);width:100%;text-align:left;cursor:pointer}
+.log-row:first-child{border-top:0}
+.log-row:hover{background:#f0f0f2}
+.log-row .when{color:var(--muted);font-size:12.5px}
+.log-row p{font-size:13px;color:var(--ink-2)}
+.log-row p b{color:var(--ink)}
+
+/* ---------- detalle ---------- */
+.scrim{position:fixed;inset:0;background:rgba(30,30,36,.4);opacity:0;pointer-events:none;transition:opacity .22s;z-index:80}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:10px;bottom:10px;right:10px;width:min(480px,calc(100vw - 20px));background:var(--main);border-radius:var(--r-lg);box-shadow:0 24px 60px rgba(20,20,30,.3);z-index:90;display:flex;flex-direction:column;transform:translateX(112%);transition:transform .26s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.dr-head{display:flex;align-items:flex-start;gap:12px;padding:20px 22px 14px;border-bottom:1px solid var(--line-2)}
+.dr-head h2{font-size:20px;letter-spacing:-.02em;line-height:1.2}
+.dr-head small{color:var(--muted);display:block;margin-top:4px;font-size:12px}
+.dr-close{margin-left:auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#e4e4e7;color:var(--ink-2);flex:0 0 auto}
+.dr-body{flex:1;overflow:auto;padding:18px 22px;display:grid;gap:18px;align-content:start}
+.dl{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;font-size:13px}
+.dl dt{color:var(--muted);font-weight:600}
+.dl dd{margin:0;overflow-wrap:anywhere}
+.desc{background:var(--card);border:1px solid var(--line-2);border-radius:var(--r-md);padding:14px 16px;color:var(--ink-2);overflow-wrap:anywhere;white-space:pre-wrap}
+.sec-t{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{height:42px;border-radius:12px;background:#e4e4e7;font-weight:700;font-size:12.5px;color:var(--ink-2);transition:background .15s}
+.seg button.on.amber{background:var(--amber-bg);color:var(--amber);box-shadow:inset 0 0 0 1.5px var(--amber)}
+.seg button.on.blue{background:var(--blue-bg);color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.seg button.on.green{background:var(--green-bg);color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green)}
+.tl{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.tl li{display:grid;grid-template-columns:12px 1fr;gap:10px;font-size:13px}
+.tl li::before{content:"";width:8px;height:8px;border-radius:50%;background:#b9b9bf;margin-top:6px}
+.tl small{display:block;color:var(--muted);font-size:11.5px}
+.dr-foot{padding:14px 22px 18px;border-top:1px solid var(--line-2);display:flex;gap:10px;align-items:center}
+.dr-foot .msg{flex:1;font-size:12.5px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--dark);color:#fff;padding:12px 18px;border-radius:14px;font-size:13px;box-shadow:var(--shadow);transition:.25s;z-index:200;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:960px){
+  .main{padding:22px 16px 32px}
+  .page-title{font-size:28px}
+  .dash-grid{grid-template-columns:1fr}
+  .tr.head{display:none}
+  .tr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"ty st" "zn dt"}
+  .tr .td.ty{grid-area:ty}.tr .td.st{grid-area:st}.tr .td.zn{grid-area:zn;color:var(--ink-2);font-weight:600}.tr .td.dt{grid-area:dt;text-align:right}.tr .td.ct{display:none}
+  .tabs{order:3;margin-left:0;width:100%;overflow:auto}
+  .tabs button{flex:1;justify-content:center}
+  .top .wordmark em{display:none}
+  .who{display:none}
+}
+@media (max-width:560px){
+  .app{padding:8px}
+  .tabs button{padding:0 8px;font-size:13px;gap:6px;min-width:0}
+  .tabs .i{display:none}
+  input,select,textarea{font-size:16px}
+  .log-row{grid-template-columns:1fr;gap:2px}
+  .dl{grid-template-columns:92px 1fr}
+}
+@media print{
+  body{background:#fff}.top,.tools,.filters,.more,.drawer,.scrim,.demo-bar{display:none!important}.main{box-shadow:none;padding:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z"/></symbol>
+</svg>
+
+<!-- ================= LOGIN ================= -->
+<section class="login" id="login">
+  <div class="login-in">
+    <div class="wordmark" role="img" aria-label="BlackStorm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 2.5 7 13.5h9.5L10.5 21.5"/></svg><b>BlackStorm</b></div>
+    <form class="login-card" id="loginForm" novalidate>
+      <h1>Panel de la cooperativa</h1>
+      <p class="sub">Acceso exclusivo para personal autorizado.</p>
+      <div class="field"><label for="lEmail">Correo</label><input id="lEmail" type="email" autocomplete="username" inputmode="email" required></div>
+      <div class="field"><label for="lPass">Contraseña</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+      <div class="err" id="lErr" role="alert"></div>
+      <button class="btn btn-dark" id="lBtn" type="submit">Ingresar</button>
+      <button class="link" id="demoBtn" type="button">Ver con datos de ejemplo</button>
+    </form>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<div class="app" id="app" hidden>
+  <header class="top">
+    <div class="wordmark" role="img" aria-label="BlackStorm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 2.5 7 13.5h9.5L10.5 21.5"/></svg><b>BlackStorm</b><em>Cooperativa</em></div>
+    <nav class="tabs" aria-label="Secciones">
+      <button data-go="resumen"><svg class="i"><use href="#i-chart"/></svg>Resumen</button>
+      <button data-go="registro"><svg class="i"><use href="#i-list"/></svg>Registro<span class="n" id="nPend" hidden>0</span></button>
+      <button data-go="actividad"><svg class="i"><use href="#i-clock"/></svg>Actividad</button>
+    </nav>
+    <div class="top-r">
+      <div class="who"><b id="whoName">—</b><span id="whoSub">—</span></div>
+      <button class="ibtn" id="refreshBtn" title="Actualizar" aria-label="Actualizar"><svg class="i"><use href="#i-refresh"/></svg><span class="dotc" id="dot"></span></button>
+      <button class="ibtn" id="outBtn" title="Salir" aria-label="Salir"><svg class="i"><use href="#i-out"/></svg></button>
+    </div>
+  </header>
+  <div class="demo-bar" id="demoBar" hidden>Modo demostración: son datos de ejemplo y no se guardan en ninguna base.</div>
+
+  <main class="main">
+    <!-- RESUMEN -->
+    <section class="view" id="view-resumen">
+      <div class="page-head">
+        <h1 class="page-title">Resumen</h1>
+        <p class="page-sub">Volumen, zonas, tipos y evolución de los reportes que envían los vecinos. Son reportes de la comunidad, no cortes confirmados.</p>
+      </div>
+      <div class="tools">
+        <select id="rRange" aria-label="Período" style="width:auto"><option value="7">Últimos 7 días</option><option value="14">Últimos 14 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option><option value="all">Todo el historial</option></select>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="dash-grid">
+        <div class="card wide"><h3 id="chDaysT">Reportes por día</h3><p class="sub">Cantidad de reportes recibidos cada día.</p><div class="chart" id="chDays"></div></div>
+        <div class="card"><h3>Por estado</h3><div id="chStatus"></div></div>
+        <div class="card"><h3>Por tipo de incidencia</h3><div id="chType"></div></div>
+        <div class="card"><h3>Zonas con más reportes</h3><div id="chZone"></div></div>
+        <div class="card"><h3>Franja horaria</h3><p class="sub">Hora en que se enviaron los reportes.</p><div class="chart" id="chHours"></div></div>
+      </div>
+    </section>
+
+    <!-- REGISTRO -->
+    <section class="view" id="view-registro">
+      <div class="page-head">
+        <h1 class="page-title">Registro de reportes</h1>
+        <p class="page-sub">Historial completo de lo que llega a la cooperativa, con los datos de contacto de quien lo envió. Los reportes no se borran: solo se les cambia el estado y se les agregan notas internas.</p>
+      </div>
+      <div class="tools">
+        <button class="tool" id="exportBtn"><svg class="i"><use href="#i-download"/></svg>Exportar CSV</button>
+        <button class="tool" id="printBtn"><svg class="i"><use href="#i-print"/></svg>Imprimir</button>
+      </div>
+      <div class="filters">
+        <label class="q"><svg class="i"><use href="#i-search"/></svg><span class="sr">Buscar</span><input id="fQ" placeholder="Buscar por tipo, zona, descripción, contacto o nota" autocomplete="off"></label>
+        <select id="fRange" aria-label="Período"><option value="7">Últimos 7 días</option><option value="30">Últimos 30 días</option><option value="90">Últimos 90 días</option><option value="all" selected>Todo el historial</option></select>
+        <select id="fStatus" aria-label="Estado"><option value="all">Todos los estados</option><option value="pendiente">Pendientes</option><option value="en_revision">En revisión</option><option value="resuelto">Resueltos</option></select>
+        <select id="fType" aria-label="Tipo"></select>
+        <select id="fZone" aria-label="Zona"></select>
+        <select id="fSort" aria-label="Orden"><option value="new">Más recientes</option><option value="old">Más antiguos</option><option value="zone">Zona (A-Z)</option><option value="status">Estado</option></select>
+      </div>
+      <div class="table" id="table"></div>
+      <div class="count-line" id="countLine"></div>
+      <div class="more" id="moreWrap"><button class="btn btn-soft" id="moreBtn">Ver más reportes</button></div>
+    </section>
+
+    <!-- ACTIVIDAD -->
+    <section class="view" id="view-actividad">
+      <div class="page-head">
+        <h1 class="page-title">Actividad</h1>
+        <p class="page-sub">Bitácora de cambios de estado y notas que hizo el equipo de la cooperativa, con fecha y responsable.</p>
+      </div>
+      <div class="log" id="logList"></div>
+      <p class="muted" id="logNote" style="margin-top:12px"></p>
+    </section>
+
+    <p class="muted" id="syncNote" style="margin-top:22px"></p>
+  </main>
+</div>
+
+<!-- ================= DETALLE ================= -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle">
+  <div class="dr-head">
+    <div><h2 id="drTitle">—</h2><small id="drSub"></small></div>
+    <button class="dr-close" id="drClose" aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="dr-body" id="drBody"></div>
+  <div class="dr-foot">
+    <span class="msg" id="drMsg"></span>
+    <button class="btn btn-soft" id="drCancel">Cerrar</button>
+    <button class="btn btn-dark" id="drSave">Guardar</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   CONFIGURACIÓN — mismos datos de Supabase que la app web.
+   La clave pública (anon) es segura acá SOLO si ejecutaste
+   pulso_cooperativa_setup.sql (activa RLS: sin login no se ve nada).
+   ============================================================ */
+const CFG = {
+  SUPABASE_URL: "https://nrhxscjpsdrmwdyvykii.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_zNAQxDJCuiZq3RiTDNecGQ_FyMGVSTZ",
+  TABLE: "pulso_reports",
+  LOG: "pulso_report_log",
+  REFRESH_MS: 60000
+};
+
+const $ = (id) => document.getElementById(id);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const pad2 = (n) => String(n).padStart(2, "0");
+const dayKey = (d) => d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+const fmtDate = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString("es-AR", { dateStyle:"short", timeStyle:"short" }); };
+const zoneKey = (z) => String(z || "").trim().toLocaleLowerCase("es");
+const ts = (r) => new Date(r.created_at).getTime();
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const SESSION_KEY = "bs_coop_session_v1";
+
+const STATUS = {
+  pendiente:   { label:"Pendiente",   cls:"amber" },
+  en_revision: { label:"En revisión", cls:"blue" },
+  resuelto:    { label:"Resuelto",    cls:"green" }
+};
+const STATUS_ORDER = { pendiente:0, en_revision:1, resuelto:2 };
+const VIEWS = ["resumen","registro","actividad"];
+
+/* ---------- estado ---------- */
+let session = null;      // { access_token, refresh_token, expires_at, email }
+let demo = false;
+let reports = [];
+let logs = [];
+let logErr = "";
+let syncing = false, lastSync = null, timer = null;
+const F = { range:"all", status:"all", type:"all", zone:"all", q:"", sort:"new", limit:20 };
+let rRange = "30";
+let openId = null, draftStatus = null;
+
+/* ---------- API ---------- */
+function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 3200); }
+function setDot(s){ $("dot").className = "dotc " + s; }
+
+async function http(path, opts = {}, auth = true){
+  const headers = { apikey: CFG.SUPABASE_ANON_KEY, "Content-Type": "application/json", ...(opts.headers || {}) };
+  if (auth && session) headers.Authorization = "Bearer " + session.access_token;
+  const ctrl = new AbortController(), to = setTimeout(() => ctrl.abort(), 15000);
+  try { return await fetch(CFG.SUPABASE_URL + path, { ...opts, headers, signal: ctrl.signal }); }
+  finally { clearTimeout(to); }
+}
+function saveSession(){ try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch {} }
+function applyToken(j, email){
+  session = { access_token:j.access_token, refresh_token:j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600) * 1000, email: email || (j.user && j.user.email) || (session && session.email) || "" };
+  saveSession();
+}
+async function signIn(email, password){
+  const res = await http("/auth/v1/token?grant_type=password", { method:"POST", body: JSON.stringify({ email, password }) }, false);
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(res.status === 400 || res.status === 401 ? "Correo o contraseña incorrectos." : (j.msg || j.error_description || "No se pudo iniciar sesión."));
+  applyToken(j, email);
+}
+async function refreshToken(){
+  if (!session || !session.refresh_token) return false;
+  try {
+    const res = await http("/auth/v1/token?grant_type=refresh_token", { method:"POST", body: JSON.stringify({ refresh_token: session.refresh_token }) }, false);
+    if (!res.ok) return false;
+    applyToken(await res.json()); return true;
+  } catch { return false; }
+}
+async function api(path, opts){
+  if (session && Date.now() > session.expires_at - 30000) await refreshToken();
+  let res = await http(path, opts);
+  if (res.status === 401 && await refreshToken()) res = await http(path, opts);
+  return res;
+}
+function expired(){ session = null; try { sessionStorage.removeItem(SESSION_KEY); } catch {} showLogin("Tu sesión venció. Volvé a ingresar."); }
+
+/* ---------- datos ---------- */
+async function loadAll(silent){
+  if (demo) { render(); return; }
+  if (syncing) return; syncing = true; setDot("loading");
+  try {
+    const res = await api(`/rest/v1/${CFG.TABLE}?select=*&order=created_at.desc&limit=5000`);
+    if (res.status === 401) { expired(); return; }
+    if (res.status === 403) throw new Error("Esta cuenta no está autorizada como cooperativa.");
+    if (res.status === 404) throw new Error("No encuentro la tabla. Ejecutá pulso_cooperativa_setup.sql en Supabase.");
+    if (!res.ok) throw new Error("Error " + res.status + " al leer los reportes.");
+    const data = await res.json();
+    if (Array.isArray(data) && !data.length && !silent) { /* puede ser una tabla vacía o RLS sin permisos */ }
+    reports = Array.isArray(data) ? data : [];
+    try {
+      const lr = await api(`/rest/v1/${CFG.LOG}?select=*&order=created_at.desc&limit=2000`);
+      if (lr.ok) { logs = await lr.json(); logErr = ""; }
+      else { logs = []; logErr = lr.status === 404 ? "Falta la tabla de actividad: ejecutá pulso_cooperativa_setup.sql." : "No se pudo leer la actividad (" + lr.status + ")."; }
+    } catch { logErr = "No se pudo leer la actividad."; }
+    lastSync = new Date(); setDot("online");
+  } catch (e) {
+    setDot("error");
+    toast(e.name === "AbortError" ? "La base tardó demasiado en responder." : (e.message === "Failed to fetch" ? "Sin conexión con la base." : e.message));
+  } finally { syncing = false; render(); }
+}
+
+/* ---------- datos de ejemplo ---------- */
+function makeDemo(){
+  const types = ["Corte total","Corte parcial","Baja tensión","Oscilaciones","Cable caído","Poste dañado","Olor a quemado"];
+  const zones = ["Centro","Barrio Norte","Barrio Sur","Villa Los Aromos","Zona Rural Este","Barrio Obrero"];
+  const descs = ["Se cortó la luz hace un rato y no vuelve.","Las luces bajan y suben todo el tiempo desde la tarde.","Hay un cable colgando sobre la vereda, cerca de la escuela.","Sin energía en toda la cuadra desde después de la lluvia.","El transformador de la esquina hace ruido y huele a quemado.","La tensión es muy baja, los electrodomésticos no andan bien."];
+  const occ = ["Hace unos minutos","Hace 1 hora","Esta mañana","Anoche","Desde ayer"];
+  const names = ["11 5555-0123","vecino@correo.com","351 555-0198","","maria.g@correo.com","3576 40-1122"];
+  const st = ["pendiente","pendiente","en_revision","resuelto","resuelto"];
+  const out = [], now = Date.now(); let seed = 7;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 64; i++) {
+    const t = new Date(now - rnd() * rnd() * 40 * 864e5 - i * 6e5);
+    const status = rnd() < .4 ? "pendiente" : st[Math.floor(rnd() * st.length)];
+    out.push({ id: "demo-" + i, created_at: t.toISOString(), type: types[Math.floor(rnd() * types.length)], zone: zones[Math.floor(rnd() * zones.length)], description: descs[Math.floor(rnd() * descs.length)], occurred: occ[Math.floor(rnd() * occ.length)], contact: names[Math.floor(rnd() * names.length)] || null, status, coop_note: status === "resuelto" ? "Cuadrilla enviada. Servicio restablecido." : null });
+  }
+  return out.sort((a, b) => ts(b) - ts(a));
+}
+
+/* ---------- gráficos ---------- */
+function daysBack(n){ const t = new Date(); t.setHours(0,0,0,0); const out = []; for (let i = n - 1; i >= 0; i--) { const d = new Date(t); d.setDate(d.getDate() - i); out.push(d); } return out; }
+function hbars(items, empty){
+  if (!items.length) return `<div class="empty">${esc(empty)}</div>`;
+  const max = Math.max(1, ...items.map(i => i.n));
+  return items.map(i => `<div class="hb"><span class="hb-l" title="${esc(i.label)}">${esc(i.label)}</span><span class="hb-t"><span class="hb-f" style="width:${Math.max(3, i.n / max * 100).toFixed(1)}%;background:${i.color || "var(--dark-2)"}"></span></span><span class="hb-n">${i.n}</span></div>`).join("");
+}
+function daysSVG(rows, n){
+  const days = daysBack(n), cnt = new Map(days.map(d => [dayKey(d), 0]));
+  rows.forEach(r => { const d = new Date(r.created_at); if (isNaN(d)) return; const k = dayKey(d); if (cnt.has(k)) cnt.set(k, cnt.get(k) + 1); });
+  const vals = days.map(d => cnt.get(dayKey(d))), max = Math.max(1, ...vals);
+  const W = 700, H = 190, L = 26, R = 6, T = 16, B = 26, cw = (W - L - R) / n, bw = Math.max(4, cw * .66), step = Math.ceil(n / 7);
+  let g = `<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="var(--line)"/><line x1="${L}" x2="${W-R}" y1="${T}" y2="${T}" stroke="var(--line-2)" stroke-dasharray="3 4"/><text x="${L-6}" y="${T+4}" text-anchor="end">${max}</text><text x="${L-6}" y="${H-B+4}" text-anchor="end">0</text>`;
+  vals.forEach((v, i) => {
+    const d = days[i], h = (H - T - B) * v / max, x = L + i * cw + (cw - bw) / 2, last = i === n - 1;
+    g += `<rect x="${x.toFixed(1)}" y="${(v ? H-B-h : H-B-2).toFixed(1)}" width="${bw.toFixed(1)}" height="${(v ? h : 2).toFixed(1)}" rx="3" fill="${last ? "#2f8f63" : v ? "#46464a" : "#dcdce0"}"><title>${d.getDate()}/${d.getMonth()+1}: ${v}</title></rect>`;
+    if (n <= 14 && v) g += `<text class="v" x="${(x + bw/2).toFixed(1)}" y="${(H-B-h-5).toFixed(1)}" text-anchor="middle">${v}</text>`;
+    if ((n - 1 - i) % step === 0) g += `<text x="${(x + bw/2).toFixed(1)}" y="${H-8}" text-anchor="middle">${d.getDate()}/${d.getMonth()+1}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Reportes por día">${g}</svg>`;
+}
+function hoursSVG(rows){
+  const c = Array(24).fill(0);
+  rows.forEach(r => { const d = new Date(r.created_at); if (!isNaN(d)) c[d.getHours()]++; });
+  const max = Math.max(1, ...c), W = 420, H = 120, L = 6, R = 6, T = 8, B = 22, cw = (W - L - R) / 24, bw = cw * .68;
+  let g = `<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="var(--line)"/>`;
+  c.forEach((v, h) => {
+    const bh = (H - T - B) * v / max, x = L + h * cw + (cw - bw) / 2;
+    g += `<rect x="${x.toFixed(1)}" y="${(v ? H-B-bh : H-B-2).toFixed(1)}" width="${bw.toFixed(1)}" height="${(v ? bh : 2).toFixed(1)}" rx="3" fill="${v ? "#46464a" : "#dcdce0"}"><title>${h}:00 · ${v}</title></rect>`;
+    if (h % 3 === 0) g += `<text x="${(x + bw/2).toFixed(1)}" y="${H-6}" text-anchor="middle">${h}h</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Reportes por hora">${g}</svg>`;
+}
+
+/* ---------- render ---------- */
+function sinceTs(range){ return range === "all" ? 0 : daysBack(+range)[0].getTime(); }
+function zoneStats(list){
+  const m = new Map();
+  list.forEach(r => { const k = zoneKey(r.zone); if (!k) return; const z = m.get(k) || { key:k, name:String(r.zone).trim(), n:0 }; z.n++; m.set(k, z); });
+  return m;
+}
+function renderResumen(){
+  const since = sinceTs(rRange), rows = reports.filter(r => ts(r) >= since), total = rows.length;
+  const by = { pendiente:0, en_revision:0, resuelto:0 }; rows.forEach(r => { if (by[r.status] !== undefined) by[r.status]++; });
+  let chip = "Todo el historial";
+  if (rRange !== "all") {
+    const n = +rRange, start = daysBack(n)[0], prev = new Date(start); prev.setDate(prev.getDate() - n);
+    const pc = reports.filter(r => ts(r) >= prev.getTime() && ts(r) < start.getTime()).length, diff = total - pc;
+    chip = diff === 0 ? "Igual que el período anterior" : (diff > 0 ? "+" : "−") + Math.abs(diff) + " vs. período anterior";
+  }
+  const t0 = new Date().setHours(0,0,0,0), today = reports.filter(r => ts(r) >= t0).length;
+  const zs = zoneStats(rows), top = [...zs.values()].sort((a, b) => b.n - a.n)[0];
+  const kpi = (k, n, c, cls = "", txt = false) => `<div class="card kpi"><div class="k">${k}</div><div class="n ${txt ? "txt" : ""}">${n}</div><span class="chip ${cls}">${c}</span></div>`;
+  $("kpis").innerHTML =
+    kpi("Reportes", total, esc(chip), "gray") +
+    kpi("Hoy", today, today ? "Nuevos hoy" : "Sin reportes hoy", today ? "" : "gray") +
+    kpi("Pendientes", by.pendiente, pct(by.pendiente, total) + "% del total", by.pendiente ? "" : "gray") +
+    kpi("Resueltos", by.resuelto, pct(by.resuelto, total) + "% de resolución", by.resuelto ? "" : "gray") +
+    kpi("Zona con más reportes", top ? esc(top.name) : "—", top ? top.n + (top.n === 1 ? " reporte" : " reportes") : "Sin datos", "gray", true);
+  const n = rRange === "all" ? 30 : +rRange;
+  $("chDaysT").textContent = "Reportes por día" + (rRange === "all" ? " (últimos 30 días)" : "");
+  $("chDays").innerHTML = daysSVG(rows, n);
+  $("chHours").innerHTML = hoursSVG(rows);
+  $("chStatus").innerHTML = hbars([{ label:"Pendientes", n:by.pendiente, color:"#c9962f" }, { label:"En revisión", n:by.en_revision, color:"#40708a" }, { label:"Resueltos", n:by.resuelto, color:"#2f8f63" }], "");
+  const bt = new Map(); rows.forEach(r => { if (r.type) bt.set(r.type, (bt.get(r.type) || 0) + 1); });
+  $("chType").innerHTML = hbars([...bt].map(([label, n]) => ({ label, n })).sort((a, b) => b.n - a.n), "Sin reportes en este período.");
+  $("chZone").innerHTML = hbars([...zs.values()].sort((a, b) => b.n - a.n).slice(0, 6).map(z => ({ label:z.name, n:z.n })), "Sin reportes en este período.");
+}
+
+function fillSel(id, items, cur, allLabel){
+  const s = $(id), html = `<option value="all">${esc(allLabel)}</option>` + items.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
+  if (s.dataset.h !== html) { s.innerHTML = html; s.dataset.h = html; }
+  s.value = items.some(([v]) => v === cur) ? cur : "all"; return s.value;
+}
+const SORT = {
+  new: (a, b) => ts(b) - ts(a), old: (a, b) => ts(a) - ts(b),
+  zone: (a, b) => String(a.zone).localeCompare(String(b.zone), "es") || ts(b) - ts(a),
+  status: (a, b) => (STATUS_ORDER[a.status] ?? 9) - (STATUS_ORDER[b.status] ?? 9) || ts(b) - ts(a)
+};
+function filtered(){
+  const q = zoneKey(F.q), since = sinceTs(F.range);
+  return reports.filter(r => ts(r) >= since && (F.status === "all" || r.status === F.status) && (F.type === "all" || r.type === F.type) && (F.zone === "all" || zoneKey(r.zone) === F.zone) && (!q || zoneKey([r.type, r.zone, r.description, r.contact, r.coop_note].join(" ")).includes(q))).sort(SORT[F.sort] || SORT.new);
+}
+function renderRegistro(){
+  F.type = fillSel("fType", [...new Set(reports.map(r => r.type).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es")).map(t => [t, t]), F.type, "Todos los tipos");
+  F.zone = fillSel("fZone", [...zoneStats(reports).values()].sort((a, b) => a.name.localeCompare(b.name, "es")).map(z => [z.key, z.name]), F.zone, "Todas las zonas");
+  const rows = filtered(), shown = rows.slice(0, F.limit);
+  $("table").innerHTML = shown.length
+    ? `<div class="tr head"><span class="td">Recibido</span><span class="td">Reporte</span><span class="td">Zona</span><span class="td">Contacto</span><span class="td">Estado</span></div>` + shown.map(r => {
+        const s = STATUS[r.status] || STATUS.pendiente;
+        return `<button class="tr" data-open="${esc(r.id)}"><span class="td dt">${esc(fmtDate(r.created_at))}</span><span class="td ty"><b>${esc(r.type)}${r.coop_note ? '<i class="note-dot" title="Tiene nota interna"></i>' : ""}</b><span class="dsc">${esc(r.description)}</span></span><span class="td zn">${esc(r.zone)}</span><span class="td ct">${r.contact ? esc(r.contact) : '<span class="muted">—</span>'}</span><span class="td st"><span class="badge ${s.cls}">${s.label}</span></span></button>`;
+      }).join("")
+    : `<div class="empty">${reports.length ? "No hay reportes con esos filtros." : "Todavía no llegó ningún reporte."}</div>`;
+  $("countLine").textContent = rows.length ? `Mostrando ${shown.length} de ${rows.length} reportes.` : "";
+  $("moreWrap").hidden = rows.length <= shown.length;
+}
+function logText(l){
+  if (l.action === "status") return `Cambió el estado de <b>${esc((STATUS[l.from_status] || {}).label || "—")}</b> a <b>${esc((STATUS[l.to_status] || {}).label || "—")}</b>`;
+  if (l.action === "note") return `Agregó una nota interna`;
+  return esc(l.action);
+}
+function renderActividad(){
+  const byId = new Map(reports.map(r => [String(r.id), r]));
+  $("logList").innerHTML = logs.length ? logs.slice(0, 300).map(l => {
+    const r = byId.get(String(l.report_id));
+    return `<button class="log-row" data-open="${esc(l.report_id)}"><span class="when">${esc(fmtDate(l.created_at))}</span><p><b>${esc(l.actor || "—")}</b> · ${logText(l)}${l.note ? ` — “${esc(l.note)}”` : ""}${r ? `<br><span class="muted">${esc(r.type)} · ${esc(r.zone)}</span>` : ""}</p></button>`;
+  }).join("") : `<div class="empty">${logErr ? esc(logErr) : "Todavía no hay actividad registrada."}</div>`;
+  $("logNote").textContent = logs.length > 300 ? "Se muestran los últimos 300 movimientos." : "";
+}
+function render(){
+  const pend = reports.filter(r => r.status === "pendiente").length;
+  $("nPend").hidden = !pend; $("nPend").textContent = pend > 99 ? "99+" : pend;
+  renderResumen(); renderRegistro(); renderActividad();
+  $("syncNote").textContent = demo ? "Datos de ejemplo." : lastSync ? "Datos de la base de BlackStorm, actualizados a las " + lastSync.toLocaleTimeString("es-AR", { hour:"2-digit", minute:"2-digit" }) + "." : "";
+  if (openId) refreshDrawer();
+}
+
+/* ---------- detalle ---------- */
+function openReport(id){
+  const r = reports.find(x => String(x.id) === String(id)); if (!r) return;
+  openId = r.id; draftStatus = r.status; paintDrawer(r, true);
+  $("drawer").classList.add("open"); $("scrim").classList.add("show"); $("drClose").focus();
+}
+function closeReport(){ openId = null; $("drawer").classList.remove("open"); $("scrim").classList.remove("show"); }
+function paintDrawer(r, full){
+  $("drTitle").textContent = r.type || "Reporte";
+  $("drSub").textContent = "Recibido " + fmtDate(r.created_at) + " · ID " + String(r.id).slice(0, 8);
+  const hist = logs.filter(l => String(l.report_id) === String(r.id)).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+  const tl = hist.length ? `<ul class="tl">${hist.map(l => `<li><div>${esc(l.actor || "—")} · ${logText(l)}${l.note ? `<br>“${esc(l.note)}”` : ""}<small>${esc(fmtDate(l.created_at))}</small></div></li>`).join("")}</ul>` : `<p class="muted">${logErr ? esc(logErr) : "Sin movimientos todavía."}</p>`;
+  if (full) {
+    $("drBody").innerHTML = `
+      <dl class="dl"><dt>Zona</dt><dd>${esc(r.zone)}</dd><dt>Cuándo ocurrió</dt><dd>${esc(r.occurred || "—")}</dd><dt>Contacto</dt><dd>${r.contact ? esc(r.contact) : '<span class="muted">No dejó contacto</span>'}</dd></dl>
+      <div><div class="sec-t">Descripción del vecino</div><div class="desc">${esc(r.description)}</div></div>
+      <div><div class="sec-t">Estado</div><div class="seg" id="seg">${Object.entries(STATUS).map(([k, v]) => `<button type="button" data-st="${k}" class="${v.cls} ${k === draftStatus ? "on" : ""}">${v.label}</button>`).join("")}</div></div>
+      <div class="field"><label for="noteIn" class="sec-t" style="margin:0">Nota interna (solo la ve la cooperativa)</label><textarea id="noteIn" maxlength="1000" placeholder="Ej.: se avisó a la cuadrilla, se esperan repuestos…">${esc(r.coop_note || "")}</textarea></div>
+      <div><div class="sec-t">Historial</div><div id="hist">${tl}</div></div>`;
+    $("drMsg").textContent = r.status_updated_at ? "Última actualización: " + fmtDate(r.status_updated_at) + (r.status_updated_by ? " · " + r.status_updated_by : "") : "";
+  } else { const h = $("hist"); if (h) h.innerHTML = tl; }
+}
+function refreshDrawer(){ const r = reports.find(x => String(x.id) === String(openId)); if (r && !$("drawer").dataset.busy) paintDrawer(r, false); }
+
+async function saveReport(){
+  const r = reports.find(x => String(x.id) === String(openId)); if (!r) return;
+  const note = $("noteIn").value.trim(), oldNote = (r.coop_note || "").trim();
+  const statusChanged = draftStatus !== r.status, noteChanged = note !== oldNote;
+  if (!statusChanged && !noteChanged) { $("drMsg").textContent = "No hay cambios para guardar."; return; }
+  const actor = demo ? "Demo" : (session && session.email) || "—", nowIso = new Date().toISOString();
+  const btn = $("drSave"); btn.disabled = true; $("drawer").dataset.busy = "1"; $("drMsg").textContent = "Guardando…";
+  const entries = [];
+  if (statusChanged) entries.push({ report_id: r.id, action:"status", from_status: r.status, to_status: draftStatus, actor });
+  if (noteChanged) entries.push({ report_id: r.id, action:"note", note: note || "(nota eliminada)", actor });
+  try {
+    if (!demo) {
+      const res = await api(`/rest/v1/${CFG.TABLE}?id=eq.${encodeURIComponent(r.id)}`, { method:"PATCH", headers:{ Prefer:"return=minimal" }, body: JSON.stringify({ status: draftStatus, coop_note: note || null, status_updated_at: nowIso, status_updated_by: actor }) });
+      if (res.status === 401) { expired(); return; }
+      if (!res.ok) throw new Error(res.status === 400 ? "La base no tiene las columnas nuevas. Ejecutá pulso_cooperativa_setup.sql." : "No se pudo guardar (" + res.status + ").");
+      const lr = await api(`/rest/v1/${CFG.LOG}`, { method:"POST", headers:{ Prefer:"return=minimal" }, body: JSON.stringify(entries) });
+      if (!lr.ok) toast("Se guardó el reporte, pero no se pudo registrar la actividad.");
+    }
+    Object.assign(r, { status: draftStatus, coop_note: note || null, status_updated_at: nowIso, status_updated_by: actor });
+    entries.forEach(e => logs.unshift({ ...e, id: "l" + Math.random(), created_at: nowIso }));
+    toast("Cambios guardados."); closeReport(); render();
+    if (!demo) loadAll(true);
+  } catch (e) { $("drMsg").textContent = e.message === "Failed to fetch" ? "Sin conexión: no se guardó." : e.message; }
+  finally { btn.disabled = false; delete $("drawer").dataset.busy; }
+}
+
+/* ---------- exportar ---------- */
+const csvCell = (v) => { let t = String(v ?? "").replace(/\r?\n/g, " "); if (/^[=+\-@\t]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+function exportCSV(){
+  const rows = filtered(); if (!rows.length) { toast("No hay reportes para exportar con estos filtros."); return; }
+  const head = ["ID","Recibido","Tipo","Zona","Cuándo ocurrió","Descripción","Contacto","Estado","Nota interna","Última actualización","Actualizado por"];
+  const lines = [head.map(csvCell).join(",")].concat(rows.map(r => [r.id, new Date(r.created_at).toISOString(), r.type, r.zone, r.occurred, r.description, r.contact, (STATUS[r.status] || STATUS.pendiente).label, r.coop_note, r.status_updated_at || "", r.status_updated_by || ""].map(csvCell).join(",")));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], { type:"text/csv;charset=utf-8" }));
+  a.download = "blackstorm-registro-" + dayKey(new Date()) + ".csv";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  toast("Exportados " + rows.length + " reportes.");
+}
+
+/* ---------- navegación y eventos ---------- */
+function openView(name, push = true){
+  if (!VIEWS.includes(name)) name = "resumen";
+  $$(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
+  $$(".tabs [data-go]").forEach(b => { if (b.dataset.go === name) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  if (push && location.hash !== "#" + name) history.pushState(null, "", "#" + name);
+  window.scrollTo({ top:0 });
+}
+window.addEventListener("popstate", () => openView(location.hash.slice(1), false));
+document.addEventListener("click", (e) => {
+  const go = e.target.closest("[data-go]"); if (go) { openView(go.dataset.go); return; }
+  const op = e.target.closest("[data-open]"); if (op) { openReport(op.dataset.open); return; }
+  const st = e.target.closest("#seg [data-st]");
+  if (st) { draftStatus = st.dataset.st; $$("#seg button").forEach(b => b.classList.toggle("on", b === st)); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && openId) closeReport(); });
+$("drClose").addEventListener("click", closeReport); $("drCancel").addEventListener("click", closeReport); $("scrim").addEventListener("click", closeReport);
+$("drSave").addEventListener("click", saveReport);
+$("rRange").addEventListener("change", e => { rRange = e.target.value; renderResumen(); });
+[["fRange","range"],["fStatus","status"],["fType","type"],["fZone","zone"],["fSort","sort"]].forEach(([id, k]) => $(id).addEventListener("change", e => { F[k] = e.target.value; F.limit = 20; renderRegistro(); }));
+$("fQ").addEventListener("input", e => { F.q = e.target.value; F.limit = 20; renderRegistro(); });
+$("moreBtn").addEventListener("click", () => { F.limit += 20; renderRegistro(); });
+$("exportBtn").addEventListener("click", exportCSV);
+$("printBtn").addEventListener("click", () => { F.limit = 100000; renderRegistro(); window.print(); });
+$("refreshBtn").addEventListener("click", async () => { if (demo) { toast("Modo demostración."); return; } await loadAll(); toast("Datos actualizados."); });
+
+/* ---------- sesión ---------- */
+function showLogin(msg){
+  clearInterval(timer); closeReport();
+  $("app").hidden = true; $("login").hidden = false; $("demoBar").hidden = true;
+  $("lErr").textContent = msg || ""; $("lPass").value = ""; demo = false; reports = []; logs = [];
+}
+function showApp(){
+  $("login").hidden = true; $("app").hidden = false; $("demoBar").hidden = !demo;
+  $("whoName").textContent = demo ? "Demostración" : session.email; $("whoSub").textContent = demo ? "Sin conexión a la base" : "Cooperativa";
+  openView(location.hash.slice(1) || "resumen", false); setDot(demo ? "" : "loading");
+  clearInterval(timer);
+  if (demo) { reports = makeDemo(); logs = []; render(); }
+  else { loadAll(); timer = setInterval(() => { if (!document.hidden) loadAll(true); }, CFG.REFRESH_MS); }
+}
+$("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = $("lEmail").value.trim(), pass = $("lPass").value;
+  if (!email || !pass) { $("lErr").textContent = "Completá correo y contraseña."; return; }
+  const b = $("lBtn"); b.disabled = true; b.textContent = "Ingresando…"; $("lErr").textContent = "";
+  try { await signIn(email, pass); demo = false; showApp(); }
+  catch (err) { $("lErr").textContent = err.message === "Failed to fetch" ? "Sin conexión con la base." : err.message; }
+  finally { b.disabled = false; b.textContent = "Ingresar"; }
+});
+$("demoBtn").addEventListener("click", () => { demo = true; showApp(); });
+$("outBtn").addEventListener("click", () => { session = null; try { sessionStorage.removeItem(SESSION_KEY); } catch {} showLogin(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && session && !demo && !$("app").hidden) loadAll(true); });
+
+try { const s = JSON.parse(sessionStorage.getItem(SESSION_KEY)); if (s && s.access_token) { session = s; showApp(); } } catch {}
+</script>
+<script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)) addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+</body>
+</html>
